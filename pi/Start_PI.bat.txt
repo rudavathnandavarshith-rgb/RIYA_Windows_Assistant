@@ -1,0 +1,17 @@
+
+@echo off
+cd /d "C:\Users\HP\Downloads\PI_Windows_Assistant\PI_Windows_Assistant"
+
+call .venv\Scripts\activate.bat
+
+for /f "tokens=2,*" %%A in ('reg query HKCU\Environment /v GROQ_API_KEY 2^>nul ^| findstr GROQ_API_KEY') do set "GROQ_API_KEY=%%B"
+
+if not defined GROQ_API_KEY (
+    echo API key not found. Please check your Windows environment variable.
+    pause
+    exit /b 1
+)
+
+python main.py
+
+pause
